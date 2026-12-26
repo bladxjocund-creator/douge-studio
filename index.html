@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdfa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>豆格工坊 · 拼豆图纸制作</title>
+<link rel="icon" href="data:image/svg+xml,%%ICON%%">
+<style>%%CSS%%</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">%%BRAND%%<strong>豆格工坊</strong></div>
+    <button class="titlebtn" id="rename" title="重命名作品"><span id="name"></span><i data-i="pencil"></i></button>
+    <div class="actions">
+      <button id="guide" class="btn plain" title="使用指南"><i data-i="help"></i><span>使用指南</span></button>
+      <button id="library" class="btn line" title="我的图纸"><i data-i="folder"></i><span>我的图纸</span></button>
+      <button id="export" class="btn main" title="导出图纸"><i data-i="download"></i>导出图纸</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside class="panel setup">
+    <div class="heading"><h2><i data-i="sliders"></i>图纸设置</h2><button id="reset" class="minor"><i data-i="reset"></i>重置</button></div>
+    <div class="settings">
+      <button class="upload" id="upload">
+        <i data-i="imageplus"></i>
+        <strong>点击导入或拖入图片</strong>
+        <small>支持 JPG、PNG、WebP 及粘贴</small>
+      </button>
+      <div class="examples">
+        <div class="label">试试示例</div>
+        <div id="samples"></div>
+      </div>
+      <hr>
+      <div class="field">
+        <div class="row"><label for="cols">图纸尺寸</label><span class="hint" id="ratio">等比缩放</span></div>
+        <div class="dimensions">
+          <label>宽<input type="number" id="cols" value="36" min="1" max="120" aria-label="横向格数">格</label>
+          <button id="link" class="icon" title="锁定宽高比"><i data-i="link"></i></button>
+          <label>高<input type="number" id="rows" value="36" min="1" max="120" aria-label="纵向格数">格</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="row"><label for="limit">最大颜色数</label><output id="limitVal" for="limit">16 色</output></div>
+        <input id="limit" type="range" min="2" max="48" step="1" value="16">
+      </div>
+      <div class="field compact">
+        <label for="palette">拼豆色卡</label>
+        <div class="select"><select id="palette"><option value="221">MARD · 221 色</option><option value="291">MARD · 291 色</option></select><i data-i="down"></i></div>
+      </div>
+      <div class="field compact">
+        <span class="label">拼豆规格</span>
+        <div id="sizes" class="segment" aria-label="拼豆规格"><button data-size="2.6">2.6 mm</button><button data-size="5">5 mm</button></div>
+      </div>
+      <label class="row toggle" title="仅移除与边缘相连的相近纯色背景">去除纯色背景<input id="remove" type="checkbox" role="switch"></label>
+    </div>
+  </aside>
+  <section class="panel center" aria-label="图纸工作区">
+    <div class="toolbar">
+      <div class="segment" id="views">
+        <button data-view="beads"><i data-i="bead"></i>拼豆预览</button>
+        <button data-view="grid"><i data-i="grid"></i>色号图纸</button>
+        <button data-view="original"><i data-i="image"></i>原图</button>
+      </div>
+      <div class="tools">
+        <button class="icon" id="undo" title="撤销 (Ctrl+Z)" disabled><i data-i="undo"></i></button>
+        <button class="icon" id="redo" title="重做 (Ctrl+Y)" disabled><i data-i="redo"></i></button>
+        <b></b>
+        <button class="icon" id="expand" title="展开画布 (F)"><i data-i="expand"></i></button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="board" aria-label="拼豆画布"></canvas>
+      <div id="inspect" hidden></div>
+      <button id="clearFocus" hidden></button>
+      <div id="paint" class="floatbar">
+        <button data-tool="pan" class="icon" title="移动画布 (V)"><i data-i="hand"></i></button>
+        <b></b>
+        <button data-tool="pen" class="icon" title="画笔 (B)"><i data-i="pencil"></i></button>
+        <button data-tool="erase" class="icon" title="橡皮擦 (E)"><i data-i="eraser"></i></button>
+        <button data-tool="pick" class="icon" title="吸取颜色 (I)"><i data-i="dropper"></i></button>
+        <button class="icon" id="swatch" title="选择画笔色号"><span></span></button>
+        <b></b>
+        <button class="icon" id="mirror" title="水平镜像"><i data-i="mirror"></i></button>
+      </div>
+    </div>
+    <footer>
+      <div class="measure"><span id="gridSize"></span><b></b><span id="cm"></span></div>
+      <div class="zoom">
+        <button class="icon" id="out" title="缩小"><i data-i="minus"></i></button>
+        <button id="percentage" title="恢复 100%"></button>
+        <button class="icon" id="in" title="放大"><i data-i="plus"></i></button>
+        <b></b>
+        <button class="icon" id="fit" title="适应画布 (0)"><i data-i="fit"></i></button>
+      </div>
+    </footer>
+  </section>
+  <aside class="panel inventory">
+    <div class="heading">
+      <h2><i data-i="layers"></i>用豆清单</h2>
+      <button class="minor" id="csv" title="下载用豆清单 CSV"><i data-i="download"></i>清单</button>
+    </div>
+    <div class="summary">
+      <div><strong id="total">0</strong>颗<small>用豆总数</small></div>
+      <div><strong id="numColors">0</strong>色<small>颜色种类</small></div>
+    </div>
+    <div class="thead"><span>色号</span><span>数量</span><span>完成</span></div>
+    <div id="list" tabindex="0" aria-label="所需色号"></div>
+    <div class="progress">
+      <div class="row"><strong>拼制进度</strong><span id="finished"></span></div>
+      <div class="track"><div></div></div>
+      <small><i data-i="bulb"></i>点击色号高亮，勾选记录进度</small>
+    </div>
+  </aside>
+</main>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.douge,.json" hidden>
+<div id="drop" hidden><i data-i="imageplus"></i>松开以导入图片或图纸</div>
+<div id="toast" role="status"></div>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="row"><h2 id="modalTitle"></h2><button class="icon" id="close" title="关闭"><i data-i="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<!--
+%%LICENSE%%
+-->
+<script>
+'use strict';
+%%JS%%
+</script>
+</body>
+</html>

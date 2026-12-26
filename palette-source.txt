@@ -1,0 +1,33 @@
+MARD 拼豆色卡（社区参考版）
+
+数据整理者为 HansBug，项目名为 pindou-color-data。采用 2026-05-19 的 291 色公开数据，仅提取色号与 HEX 字段并按系列和数字排序。前 221 项与同项目 221 色数据一致，扩展系列共 70 色。
+屏幕颜色仅供参考。购买前请按实物色卡核对色号，透明、珠光等材质效果可能有差异。
+
+291 色数据
+https://github.com/HansBug/pindou-color-data/blob/main/mard-291-github/colors.json
+221 色核对数据
+https://github.com/HansBug/pindou-color-data/blob/main/mard-221-github/colors.json
+色卡数据许可（分发时请保留下方完整声明）
+https://github.com/HansBug/pindou-color-data/blob/main/LICENSE
+
+MIT License
+
+Copyright (c) 2026 HansBug
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this data and associated documentation files (the "Data"), to deal
+in the Data without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Data, and to permit persons to whom the Data is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Data.
+
+THE DATA IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE DATA OR THE USE OR OTHER DEALINGS IN THE
+DATA.
